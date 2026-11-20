@@ -1,0 +1,17 @@
+{
+  "bandName": "Yttra Music",
+  "kicker": "Testing",
+  "tagline": "Här kommer er slogan",
+  "heroImage": "/images/uploads/hero.svg",
+  "heroAlt": "Bandet på scen",
+  "bookingText": "Vi spelar på klubbar, festivaler, fester och allt däremellan. Fyll i formuläret så hör vi av oss inom ett par dagar.\n\nBerätta gärna datum, plats och ungefär hur länge ni vill att vi spelar.",
+  "bookingEmail": "boka@yttramusic.se",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "facebook": "",
+    "tiktok": "",
+    "youtube": "",
+    "spotify": "",
+    "bandcamp": ""
+  }
+}

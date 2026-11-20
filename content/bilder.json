@@ -1,0 +1,10 @@
+{
+  "images": [
+    { "image": "/images/uploads/bild-1.svg", "caption": "Replokalen" },
+    { "image": "/images/uploads/bild-2.svg", "caption": "Första spelningen" },
+    { "image": "/images/uploads/bild-3.svg", "caption": "" },
+    { "image": "/images/uploads/bild-4.svg", "caption": "Soundcheck" },
+    { "image": "/images/uploads/bild-5.svg", "caption": "" },
+    { "image": "/images/uploads/bild-6.svg", "caption": "Efter giget" }
+  ]
+}

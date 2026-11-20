@@ -1,0 +1,36 @@
+{
+  "gigs": [
+    {
+      "date": "2026-12-19T21:00",
+      "venue": "Verkstan",
+      "city": "Borås",
+      "ticketUrl": "",
+      "info": "Fri entré",
+      "soldOut": false
+    },
+    {
+      "date": "2026-12-05T20:00",
+      "venue": "Källaren",
+      "city": "Göteborg",
+      "ticketUrl": "https://example.com",
+      "info": "Exempelspelning – byt ut i admin",
+      "soldOut": false
+    },
+    {
+      "date": "2027-01-23T19:30",
+      "venue": "Garagefestivalen",
+      "city": "Alingsås",
+      "ticketUrl": "",
+      "info": "",
+      "soldOut": true
+    },
+    {
+      "date": "2026-10-10T20:00",
+      "venue": "Lilla Scenen",
+      "city": "Göteborg",
+      "ticketUrl": "",
+      "info": "",
+      "soldOut": false
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lathund – så uppdaterar ni hemsidan</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #121110;
+      --paper: #f4f3f1;
+      --card: #ffffff;
+      --line: #d9d7d3;
+      --muted: #5f5c57;
+      --btn: #2a8fa8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { border-bottom: 3px solid var(--ink); padding-bottom: 16px; margin-bottom: 28px; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.01em; }
+    header p { margin: 0; color: var(--muted); }
+    h2 { font-size: 1.35rem; margin: 0 0 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin: 0 0 20px;
+      break-inside: avoid;
+    }
+    .card .when { color: var(--muted); margin: 0 0 14px; font-size: .95rem; }
+    ol { margin: 0; padding-left: 1.4em; }
+    li { margin: 0 0 8px; }
+    li::marker { font-weight: 700; }
+    /* Så knapparna ser ut i adminpanelen */
+    .btn {
+      display: inline-block;
+      padding: 1px 9px;
+      border-radius: 5px;
+      font-size: .9em;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid #c9c7c2;
+      background: #eceae6;
+    }
+    .btn--blue { background: var(--btn); border-color: var(--btn); color: #fff; }
+    .field {
+      display: inline-block;
+      font-size: .78em;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      background: #e3e1dd;
+      padding: 0 7px;
+      border-radius: 3px;
+    }
+    .key { border: 1px solid var(--ink); border-radius: 4px; padding: 0 6px; font-size: .9em; }
+    .first { border: 3px solid var(--ink); }
+    .address {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: var(--paper);
+      border: 2px dashed var(--ink);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0 4px;
+      word-break: break-all;
+    }
+    .tip { border-left: 4px solid var(--ink); background: var(--paper); padding: 10px 14px; margin: 14px 0 0; border-radius: 0 6px 6px 0; }
+    .calm { background: var(--ink); color: #f4f3f1; border: 0; }
+    .calm h2 { color: #fff; }
+    .calm li::marker { color: #fff; }
+    footer { color: var(--muted); font-size: .9rem; margin-top: 32px; }
+    @media print {
+      body { background: #fff; font-size: 13pt; }
+      main { padding: 0; max-width: none; }
+      .card { border-color: #999; }
+      .calm { background: #fff; color: #000; border: 2px solid #000; }
+      .calm h2 { color: #000; }
+      .noprint { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Så uppdaterar ni hemsidan</h1>
+    <p>Allt ni behöver göra själva. Ni kan inte förstöra något: om något blir fel går det alltid att ändra tillbaka.</p>
+  </header>
+
+  <section class="card first">
+    <h2>Logga in</h2>
+    <p class="when">Börja alltid här.</p>
+    <ol>
+      <li>Gå till adressen nedan. Tips: spara den som bokmärke.
+        <span class="address"><span class="site"></span>/admin</span>
+        Ni kan också klicka på <strong>Bandinloggning</strong> längst ner på hemsidan.
+      </li>
+      <li>Tryck <span class="btn">Logga in med GitHub</span>. Oftast är ni redan inloggade och kommer direkt in.</li>
+      <li>Klicka på <strong>Hemsidan</strong> till vänster. Nu ser ni en lista med allt ni kan ändra.</li>
+    </ol>
+  </section>
+
+  <section class="card first">
+    <h2>Spara: gör så här varje gång</h2>
+    <p class="when">När ni har ändrat något syns det inte på sidan förrän ni har publicerat.</p>
+    <ol>
+      <li>Tryck på den blå knappen <span class="btn btn--blue">Publicera ▾</span> högst upp.</li>
+      <li>Tryck <span class="btn">Publicera nu</span>.</li>
+      <li>Vänta ungefär en minut. Ladda sedan om hemsidan, så syns ändringen.</li>
+    </ol>
+    <p class="tip">Står det <strong style="color:#c8102e">OSPARADE ÄNDRINGAR</strong> uppe till vänster har ni glömt att publicera.</p>
+  </section>
+
+  <section class="card">
+    <h2>🎸 Lägga till en spelning</h2>
+    <p class="when">Det ni kommer att göra oftast.</p>
+    <ol>
+      <li>Klicka på <strong>Spelningar</strong>.</li>
+      <li>Tryck <span class="btn">Lägg till spelning +</span>. En tom spelning dyker upp överst.</li>
+      <li>Fyll i:
+        <ul>
+          <li><span class="field">Datum och tid</span>: klicka på den lilla kalendern i rutan och välj dag. Skriv sedan klockslaget.</li>
+          <li><span class="field">Ställe</span>: t.ex. "Pustervik".</li>
+          <li><span class="field">Ort</span>: t.ex. "Göteborg".</li>
+          <li><span class="field">Länk till biljetter</span>: om det finns. Annars lämnar ni den tom.</li>
+        </ul>
+      </li>
+      <li>Tryck <span class="btn btn--blue">Publicera ▾</span> → <span class="btn">Publicera nu</span>.</li>
+    </ol>
+    <p class="tip">Ni behöver <strong>aldrig ta bort</strong> gamla spelningar. När datumet har passerat flyttas de av sig själva till "Tidigare spelningar".</p>
+  </section>
+
+  <section class="card">
+    <h2>🎸 Ändra eller ställa in en spelning</h2>
+    <ol>
+      <li>Klicka på <strong>Spelningar</strong>.</li>
+      <li>Klicka på spelningen i listan så öppnas den.</li>
+      <li>Ändra det som ska ändras. Är biljetterna slut slår ni på <span class="field">Slutsålt</span>.</li>
+      <li>Är spelningen inställd? Tryck på krysset <span class="key">✕</span> till höger om den.</li>
+      <li>Tryck <span class="btn btn--blue">Publicera ▾</span> → <span class="btn">Publicera nu</span>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>📷 Lägga till en bild</h2>
+    <ol>
+      <li>Klicka på <strong>Bilder</strong>.</li>
+      <li>Tryck <span class="btn">Lägg till bild +</span>.</li>
+      <li>Tryck <span class="btn">Välj en bild</span>. En ruta öppnas.</li>
+      <li>Tryck <span class="btn">Ladda upp</span> och välj bilden på datorn eller mobilen.</li>
+      <li>Klicka på bilden så att den blir markerad. Tryck sedan <span class="btn">Välj markerad</span>.</li>
+      <li>Skriv gärna en kort <span class="field">Bildtext</span>, t.ex. "Soundcheck".</li>
+      <li>Tryck <span class="btn btn--blue">Publicera ▾</span> → <span class="btn">Publicera nu</span>.</li>
+    </ol>
+    <p class="tip">Vanliga bilder från mobilen går bra. Vill ni byta ordning tar ni tag i strecket <span class="key">═</span> överst på en bild och drar den upp eller ner. Ta bort en bild med krysset <span class="key">✕</span>.</p>
+  </section>
+
+  <section class="card">
+    <h2>✍️ Ändra text om bandet eller medlemmarna</h2>
+    <ol>
+      <li>Klicka på <strong>Om oss</strong>.</li>
+      <li>Skriv i rutan <span class="field">Text om bandet</span>. Tryck <span class="key">Enter</span> två gånger för att börja ett nytt stycke.</li>
+      <li>Under <span class="field">Medlemmar</span> klickar ni på en person för att ändra namn, instrument eller bild.</li>
+      <li>Tryck <span class="btn btn--blue">Publicera ▾</span> → <span class="btn">Publicera nu</span>.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>📞 Byta e-post, Instagram eller startbild</h2>
+    <ol>
+      <li>Klicka på <strong>Kontakt, Instagram &amp; startsida</strong>.</li>
+      <li>Ändra det ni vill. För länkar gäller: öppna er sida (t.ex. på Instagram) i webbläsaren, kopiera hela adressen högst upp och klistra in den.</li>
+      <li>Tryck <span class="btn btn--blue">Publicera ▾</span> → <span class="btn">Publicera nu</span>.</li>
+    </ol>
+    <p class="tip">Blir en ruta röd med texten "Länken ska börja med https://" har ni inte fått med hela adressen. Kopiera den igen från webbläsaren.</p>
+  </section>
+
+  <section class="card">
+    <h2>📬 Bokningar</h2>
+    <p style="margin:0">När någon fyller i bokningsformuläret på hemsidan kommer det ett <strong>mejl</strong> till bandets e-post. Svara på det som vanligt. Ni behöver inte logga in någonstans.</p>
+  </section>
+
+  <section class="card calm">
+    <h2>Om något krånglar</h2>
+    <ol>
+      <li>Syns inte ändringen? Vänta en minut till och ladda om sidan. Kontrollera att ni tryckte <strong>Publicera nu</strong>.</li>
+      <li>Blev det fel? Ändra tillbaka och publicera igen. Inget går sönder.</li>
+      <li>Fungerar det fortfarande inte? Ta en skärmdump och skicka till <span id="helper">er tekniker</span>.</li>
+    </ol>
+  </section>
+
+  <p class="noprint"><button onclick="window.print()" style="font:inherit;padding:8px 16px;border-radius:6px;border:2px solid #121110;background:#fff;cursor:pointer">🖨️ Skriv ut lathunden</button></p>
+
+  <footer>Den här sidan finns alltid på <span class="site"></span>/hjalp</footer>
+</main>
+<script>
+  // Visar rätt adress automatiskt, oavsett vilken domän sidan ligger på.
+  document.querySelectorAll('.site').forEach(function (el) { el.textContent = location.host || 'er-hemsida.se'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Ingen byggprocess – Netlify publicerar mappen som den är.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache"

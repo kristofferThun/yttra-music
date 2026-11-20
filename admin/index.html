@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Yttra Music – Admin</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <!-- Vi startar adminpanelen själva så att vi hinner fylla i svenska texter som saknas. -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"></script>
+  <script>
+    (function () {
+      var sv = CMS.getLocale('sv');
+      if (sv) {
+        // Decaps svenska översättning saknar listknappen och har några norska ord.
+        sv.editor = sv.editor || {};
+        sv.editor.editorWidgets = sv.editor.editorWidgets || {};
+        sv.editor.editorWidgets.list = { add: 'Lägg till %{item}', addType: 'Lägg till %{item}' };
+        if (sv.collection) {
+          sv.collection.sidebar = Object.assign({}, sv.collection.sidebar, { searchAll: 'Sök' });
+          sv.collection.entries = Object.assign({}, sv.collection.entries, { loadingEntries: 'Laddar…', noEntries: 'Inget här ännu' });
+        }
+        CMS.registerLocale('sv', sv);
+      }
+      CMS.init();
+    })();
+  </script>
+</body>
+</html>

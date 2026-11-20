@@ -1,0 +1,130 @@
+# Decap CMS – adminpanelen på /admin
+# ÄNDRA "repo" nedan till ert GitHub-repo (användarnamn/reponamn).
+#
+# Panelen är förenklad för personer utan teknikvana:
+# - Det som ändras oftast ligger överst (spelningar, bilder).
+# - Varje fält har en kort förklaring på svenska.
+# - Länkfält säger till direkt om länken inte börjar med https://
+# - Alla fält finns kvar så att ingen data försvinner när de sparar.
+backend:
+  name: github
+  repo: ANVANDARNAMN/yttra-music
+  branch: main
+  commit_messages:
+    update: 'Uppdatera {{slug}} via admin'
+    uploadMedia: 'Ladda upp bild {{path}}'
+    deleteMedia: 'Ta bort bild {{path}}'
+
+# Gör att man kan testa admin lokalt med "npx decap-server"
+local_backend: true
+
+locale: sv
+logo_url: /images/favicon.svg
+# Ändra till den riktiga adressen när sidan är publicerad. Ger länken "Visa sidan" i panelen.
+site_url: https://yttra-music.netlify.app
+display_url: https://yttra-music.netlify.app
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: hemsidan
+    label: Hemsidan
+    description: 'Klicka på det du vill ändra. När du är klar: tryck "Publicera" och sedan "Publicera nu" uppe till vänster. Sidan uppdateras efter ungefär en minut. Hjälp finns på /hjalp'
+    editor:
+      preview: false
+    files:
+      # ---------- SPELNINGAR ----------
+      - name: spelningar
+        label: 🎸 Spelningar
+        file: content/spelningar.json
+        fields:
+          - name: gigs
+            label: Spelningar
+            label_singular: spelning
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{fields.date | date('D/M YYYY HH:mm')}} – {{fields.venue}}, {{fields.city}}"
+            hint: 'Tryck på "Lägg till spelning". Spelningar som har varit flyttas av sig själva till "Tidigare spelningar", så du behöver aldrig ta bort något.'
+            fields:
+              - { name: date, label: Datum och tid, widget: datetime, format: 'YYYY-MM-DDTHH:mm', date_format: 'YYYY-MM-DD', time_format: 'HH:mm', hint: 'Klicka på den lilla kalendern i rutan och välj dag. Fyll sedan i klockslaget.' }
+              - { name: venue, label: Ställe, widget: string, hint: 'Var spelar ni? T.ex. "Pustervik" eller "Sommarfesten".' }
+              - { name: city, label: Ort, widget: string, required: false, hint: 'T.ex. "Göteborg".' }
+              - { name: ticketUrl, label: Länk till biljetter, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https:// – kopiera hela adressen från webbläsaren.'], hint: 'Finns det inga biljetter att köpa? Lämna tomt.' }
+              - { name: info, label: Extra info, widget: string, required: false, hint: 'Kort, t.ex. "Fri entré" eller "Med förband". Får vara tomt.' }
+              - { name: soldOut, label: Slutsålt, widget: boolean, default: false, required: false, hint: 'Slå på om biljetterna är slut. Då visas en stämpel.' }
+
+      # ---------- BILDER ----------
+      - name: bilder
+        label: 📷 Bilder
+        file: content/bilder.json
+        fields:
+          - name: images
+            label: Bilder
+            label_singular: bild
+            widget: list
+            add_to_top: true
+            summary: '{{fields.caption}}'
+            hint: 'Tryck på "Lägg till bild" och sedan "Välj en bild". Vanliga bilder från mobilen går bra. Ta bort en bild med krysset. Dra i bilderna för att byta ordning.'
+            fields:
+              - { name: image, label: Bild, widget: image, hint: 'Tryck "Välj en bild" → "Ladda upp" → välj bilden → klicka på den så den blir markerad → "Välj markerad".' }
+              - { name: caption, label: Bildtext, widget: string, required: false, hint: 'Visas under bilden. Får vara tomt.' }
+
+      # ---------- OM OSS ----------
+      - name: om
+        label: ✍️ Om oss
+        file: content/om.json
+        fields:
+          - { name: about, label: Text om bandet, widget: text, hint: 'Skriv som vanligt. Tryck Enter två gånger för att börja ett nytt stycke. Första stycket visas lite större.' }
+          - name: members
+            label: Medlemmar
+            label_singular: medlem
+            widget: list
+            summary: '{{fields.name}} – {{fields.role}}'
+            fields:
+              - { name: name, label: Namn, widget: string }
+              - { name: role, label: Vad spelar du?, widget: string, hint: 'T.ex. "Sång & gitarr".' }
+              - { name: image, label: Bild, widget: image, required: false, hint: 'En porträttbild (stående) blir finast.' }
+
+      # ---------- KONTAKT & STARTSIDA ----------
+      - name: band
+        label: 📞 Kontakt, Instagram & startsida
+        file: content/band.json
+        fields:
+          - { name: bookingEmail, label: E-post för bokning, widget: string, required: false, pattern: ['^[^@\s]+@[^@\s]+\.[^@\s]+$', 'Det ser inte ut som en e-postadress.'], hint: 'Visas på sidan så att folk kan mejla er.' }
+          - { name: bookingText, label: Text ovanför bokningsformuläret, widget: text, required: false, hint: 'Tryck Enter två gånger för nytt stycke.' }
+          - name: socials
+            label: Sociala medier
+            widget: object
+            collapsed: false
+            hint: 'Klistra in hela länken till er sida, t.ex. https://instagram.com/yttramusic. Tomma fält syns inte på sidan.'
+            fields:
+              - { name: instagram, label: Instagram, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
+              - { name: facebook, label: Facebook, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
+              - { name: tiktok, label: TikTok, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
+              - { name: youtube, label: YouTube, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
+              - { name: spotify, label: Spotify, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
+              - { name: bandcamp, label: Bandcamp, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
+          - { name: heroImage, label: Stora bilden på startsidan, widget: image, hint: 'En liggande bild blir bäst. Den visas i svartvitt.' }
+          - { name: heroAlt, label: Vad syns på startbilden?, widget: string, required: false, hint: 'Några ord, t.ex. "Bandet på scen". Läses upp för personer som inte ser.' }
+          - { name: tagline, label: Slogan på startsidan, widget: string, required: false }
+          - { name: kicker, label: Liten stämpel ovanför bandnamnet, widget: string, required: false, hint: 'T.ex. "Officiell hemsida". Får vara tomt.' }
+          - { name: bandName, label: Bandnamn, widget: string, hint: 'Behöver nästan aldrig ändras.' }
+
+      # ---------- MUSIK ----------
+      - name: musik
+        label: 🎧 Musik
+        file: content/musik.json
+        fields:
+          - { name: youtubeUrl, label: YouTube-video, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'], hint: 'Gå till videon på YouTube → Dela → Kopiera. Klistra in här så visas videon på sidan.' }
+          - { name: spotifyUrl, label: Spotify, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'], hint: 'När ni finns på Spotify: Dela → Kopiera länk. Klistra in här så visas en spelare.' }
+          - name: links
+            label: Fler knappar med länkar
+            label_singular: knapp
+            widget: list
+            required: false
+            summary: '{{fields.label}}'
+            hint: 'T.ex. en knapp till Bandcamp. Musikdelen syns bara på sidan när något är ifyllt här.'
+            fields:
+              - { name: label, label: Text på knappen, widget: string, hint: 'T.ex. "Bandcamp".' }
+              - { name: url, label: Länk, widget: string, pattern: ['^https?://', 'Länken ska börja med https://'] }

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yttra Music – officiell hemsida</title>
+  <meta name="description" content="Yttra Music – om bandet, kommande spelningar, bilder och bokning.">
+  <meta property="og:title" content="Yttra Music">
+  <meta property="og:description" content="Kommande spelningar, bilder och bokning.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#121110">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Hoppa till innehållet</a>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" data-bind="bandName">Yttra Music</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="meny">
+      <span class="nav__burger" aria-hidden="true"></span><span class="nav__toggle-text">Meny</span>
+    </button>
+    <nav id="meny" class="nav__links" aria-label="Huvudmeny">
+      <a href="#om">Om oss</a>
+      <a href="#spelningar">Spelningar</a>
+      <a href="#musik" data-nav="musik">Musik</a>
+      <a href="#bilder">Bilder</a>
+      <a href="#boka" class="nav__cta">Boka oss</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__img">
+        <img id="heroImage" src="/images/uploads/hero.svg" alt="" fetchpriority="high">
+      </div>
+      <div class="hero__content">
+        <p class="stamp" data-bind="kicker">Officiell hemsida</p>
+        <h1 class="hero__title" data-bind="bandName">Yttra Music</h1>
+        <p class="hero__tagline" data-bind="tagline"></p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="#spelningar">Se spelningar</a>
+          <a class="btn btn--ghost" href="#boka">Boka oss</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OM OSS -->
+    <section id="om" class="section paper">
+      <div class="wrap about">
+        <div class="about__text reveal">
+          <p class="label">01 / Om oss</p>
+          <h2 class="h2">Vilka är vi?</h2>
+          <div id="aboutText" class="prose"></div>
+        </div>
+        <div id="members" class="members"></div>
+      </div>
+    </section>
+
+    <!-- SPELNINGAR -->
+    <section id="spelningar" class="section">
+      <div class="wrap">
+        <p class="label reveal">02 / Live</p>
+        <h2 class="h2 reveal">Kommande<br>spelningar</h2>
+        <ol id="gigList" class="gigs"></ol>
+        <div id="noGigs" class="nogigs" hidden>
+          <p>Inga spelningar inbokade just nu.</p>
+          <p>Vi spelar gärna hos dig. <a href="#boka">Boka oss →</a></p>
+        </div>
+        <details id="pastGigs" class="past" hidden>
+          <summary>Tidigare spelningar</summary>
+          <ul id="pastList"></ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- MUSIK -->
+    <section id="musik" class="section paper">
+      <div class="wrap">
+        <p class="label reveal">03 / Lyssna</p>
+        <h2 class="h2 reveal">Musik</h2>
+        <div id="musicEmbeds" class="music"></div>
+        <ul id="musicLinks" class="music__links"></ul>
+      </div>
+    </section>
+
+    <!-- BILDER -->
+    <section id="bilder" class="section">
+      <div class="wrap">
+        <p class="label reveal">04 / Galleri</p>
+        <h2 class="h2 reveal">Bilder</h2>
+        <div id="gallery" class="gallery"></div>
+      </div>
+    </section>
+
+    <!-- BOKA -->
+    <section id="boka" class="section paper">
+      <div class="wrap booking">
+        <div class="booking__text reveal">
+          <p class="label">05 / Bokning</p>
+          <h2 class="h2">Boka oss</h2>
+          <div id="bookingText" class="prose"></div>
+          <p class="booking__mail">Eller mejla direkt:<br><a id="bookingEmail" href="#"></a></p>
+        </div>
+
+        <form class="form reveal" name="bokning" method="POST" action="/tack.html" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="bokning">
+          <p class="hidden-field"><label>Fyll inte i detta: <input name="bot-field"></label></p>
+
+          <div class="form__row">
+            <label>Ditt namn<input type="text" name="namn" autocomplete="name" required></label>
+            <label>E-post<input type="email" name="epost" autocomplete="email" required></label>
+          </div>
+          <div class="form__row">
+            <label>Telefon <span class="opt">(valfritt)</span><input type="tel" name="telefon" autocomplete="tel"></label>
+            <label>Datum<input type="date" name="datum"></label>
+          </div>
+          <div class="form__row">
+            <label>Ort / ställe<input type="text" name="plats"></label>
+            <label>Typ av spelning
+              <select name="typ">
+                <option>Klubb / bar</option>
+                <option>Festival</option>
+                <option>Privat fest</option>
+                <option>Bröllop</option>
+                <option>Företagsevent</option>
+                <option>Annat</option>
+              </select>
+            </label>
+          </div>
+          <label>Berätta mer<textarea name="meddelande" rows="5" placeholder="Hur länge ska vi spela, hur många gäster, finns PA?" required></textarea></label>
+          <button class="btn btn--accent btn--block" type="submit">Skicka förfrågan</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p class="footer__logo" data-bind="bandName">Yttra Music</p>
+      <ul id="socials" class="socials"></ul>
+      <p class="footer__small">
+        <a id="footerEmail" href="#"></a><br>
+        © <span id="year"></span> <span data-bind="bandName">Yttra Music</span> · <a href="/admin/" class="footer__admin">Bandinloggning</a>
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Bildvisare">
+    <button class="lightbox__close" type="button" aria-label="Stäng">×</button>
+    <button class="lightbox__nav lightbox__prev" type="button" aria-label="Föregående bild">‹</button>
+    <figure>
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__next" type="button" aria-label="Nästa bild">›</button>
+  </dialog>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

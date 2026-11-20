@@ -1,0 +1,6 @@
+# Interna anteckningar, ska inte till bandets repo
+SESSION.md
+node_modules/
+.netlify/
+.DS_Store
+Thumbs.db

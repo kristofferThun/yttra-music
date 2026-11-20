@@ -1,0 +1,7 @@
+{
+  "about": "Yttra Music är två personer, ett gäng slitna förstärkare och ett garage som luktar kaffe och kablar.\n\nHär skriver ni er historia: hur ni träffades, vad ni låter som och varför man ska komma och se er live. Byt ut den här texten i adminpanelen.",
+  "members": [
+    { "name": "Namn Namnsson", "role": "Sång & gitarr", "image": "/images/uploads/medlem-1.svg" },
+    { "name": "Namn Namnsson", "role": "Trummor & kör", "image": "/images/uploads/medlem-2.svg" }
+  ]
+}
