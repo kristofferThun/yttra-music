@@ -361,3 +361,11 @@ a { color: inherit; }
   .form { transform: none; box-shadow: 6px 6px 0 var(--ink); }
   .hero__actions .btn { flex: 1 1 auto; text-align: center; }
 }
+
+/* ---------- Logga ---------- */
+.nav__logo img { display: block; height: 44px; width: auto; }
+.nav.is-scrolled .nav__logo img { height: 36px; }
+.hero__title { line-height: 0; }
+.hero__logo { display: block; width: clamp(200px, 38vw, 440px); height: auto; filter: drop-shadow(0 4px 18px rgba(0,0,0,.6)); }
+.footer__logo { -webkit-text-stroke: 0; }
+.footer__logo img { display: block; width: clamp(140px, 22vw, 220px); height: auto; margin: 0 auto; opacity: .85; }

@@ -9,7 +9,8 @@
   <meta property="og:description" content="Kommande spelningar, bilder och bokning.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#121110">
-  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
@@ -20,7 +21,7 @@
   <a class="skip" href="#main">Hoppa till innehållet</a>
 
   <header class="nav">
-    <a class="nav__logo" href="#top" data-bind="bandName">Yttra Music</a>
+    <a class="nav__logo" href="#top"><img src="/images/logo-liten.png" alt="Yttra Music – till toppen" width="44" height="46"></a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="meny">
       <span class="nav__burger" aria-hidden="true"></span><span class="nav__toggle-text">Meny</span>
     </button>
@@ -41,7 +42,7 @@
       </div>
       <div class="hero__content">
         <p class="stamp" data-bind="kicker">Officiell hemsida</p>
-        <h1 class="hero__title" data-bind="bandName">Yttra Music</h1>
+        <h1 class="hero__title"><img class="hero__logo" src="/images/logo.png" alt="Yttra Music" width="1000" height="1039"></h1>
         <p class="hero__tagline" data-bind="tagline"></p>
         <div class="hero__actions">
           <a class="btn btn--accent" href="#spelningar">Se spelningar</a>
@@ -142,7 +143,7 @@
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <p class="footer__logo" data-bind="bandName">Yttra Music</p>
+      <p class="footer__logo"><img src="/images/logo.png" alt="Yttra Music" width="1000" height="1039" loading="lazy"></p>
       <ul id="socials" class="socials"></ul>
       <p class="footer__small">
         <a id="footerEmail" href="#"></a><br>
