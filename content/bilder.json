@@ -2,15 +2,18 @@
   "images": [
     {
       "image": "/images/uploads/yttra-dsc05152-kamera.jpg",
-      "caption": ""
+      "caption": "",
+      "color": true
     },
     {
       "image": "/images/uploads/yttra-mobil-8lcwzr.jpg",
-      "caption": ""
+      "caption": "",
+      "color": true
     },
     {
       "image": "/images/uploads/yttra-bild-3.jpg",
-      "caption": ""
+      "caption": "",
+      "color": true
     },
     {
       "image": "/images/uploads/bild-4.svg",
