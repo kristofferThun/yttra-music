@@ -69,6 +69,7 @@ collections:
             fields:
               - { name: image, label: Bild, widget: image, hint: 'Tryck "Välj en bild" → "Ladda upp" → välj bilden → klicka på den så den blir markerad → "Välj markerad".' }
               - { name: caption, label: Bildtext, widget: string, required: false, hint: 'Visas under bilden. Får vara tomt.' }
+              - { name: color, label: Visa i färg, widget: boolean, default: false, required: false, hint: 'Av = svartvit (som resten av sidan). Slå på för bilder som är snygga i färg.' }
 
       # ---------- OM OSS ----------
       - name: om
@@ -85,6 +86,7 @@ collections:
               - { name: name, label: Namn, widget: string }
               - { name: role, label: Vad spelar du?, widget: string, hint: 'T.ex. "Sång & gitarr".' }
               - { name: image, label: Bild, widget: image, required: false, hint: 'En porträttbild (stående) blir finast.' }
+              - { name: color, label: Visa i färg, widget: boolean, default: false, required: false, hint: 'Av = svartvit. Slå på om bilden ska visas i färg.' }
 
       # ---------- KONTAKT & STARTSIDA ----------
       - name: band
@@ -105,7 +107,8 @@ collections:
               - { name: youtube, label: YouTube, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
               - { name: spotify, label: Spotify, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
               - { name: bandcamp, label: Bandcamp, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
-          - { name: heroImage, label: Stora bilden på startsidan, widget: image, hint: 'Valfritt – utan eget foto visas en mörk bakgrund. En liggande bild blir bäst. Den visas i svartvitt.' }
+          - { name: heroImage, label: Stora bilden på startsidan, widget: image, hint: 'Valfritt – utan eget foto visas en mörk bakgrund. En liggande bild blir bäst. Den visas i svartvitt om du inte slår på färg nedan.' }
+          - { name: heroColor, label: Visa stora bilden i färg, widget: boolean, default: false, required: false }
           - { name: heroAlt, label: Vad syns på startbilden?, widget: string, required: false, hint: 'Några ord, t.ex. "Bandet på scen". Läses upp för personer som inte ser.' }
           - { name: tagline, label: Slogan på startsidan, widget: string, required: false, hint: 'Får vara tomt – då syns ingen slogan.' }
           - { name: kicker, label: Liten stämpel ovanför bandnamnet, widget: string, required: false, hint: 'T.ex. "Officiell hemsida". Får vara tomt.' }

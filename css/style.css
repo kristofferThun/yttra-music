@@ -402,3 +402,7 @@ a { color: inherit; }
 }
 .footer__logo { -webkit-text-stroke: 0; }
 .footer__logo img { display: block; width: clamp(140px, 22vw, 220px); height: auto; margin: 0 auto; opacity: .85; }
+
+/* Bilder som bandet valt "Visa i färg" för i admin */
+.polaroid img.is-color { filter: none; }
+.hero__img img.is-color { filter: contrast(1.1) brightness(.62); }

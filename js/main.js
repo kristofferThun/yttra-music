@@ -67,6 +67,7 @@
       const h = $('#heroImage');
       h.src = img(b.heroImage, 2000);
       h.alt = b.heroAlt || `${name} live`;
+      h.classList.toggle('is-color', !!b.heroColor);
     }
     $('#bookingText').innerHTML = paragraphs(b.bookingText);
     const mail = (b.bookingEmail || '').trim();
@@ -87,7 +88,7 @@
     $('#aboutText').innerHTML = paragraphs(o.about);
     $('#members').innerHTML = (o.members || []).map((m) => `
       <figure class="polaroid reveal">
-        ${m.image ? `<img src="${esc(img(m.image, 700))}" alt="${esc(m.name)}" loading="lazy">` : ''}
+        ${m.image ? `<img src="${esc(img(m.image, 700))}" alt="${esc(m.name)}" loading="lazy"${m.color ? ' class="is-color"' : ''}>` : ''}
         <figcaption>
           <span class="member__name">${esc(m.name)}</span>
           <span class="member__role">${esc(m.role)}</span>
@@ -201,7 +202,7 @@
     $('#gallery').innerHTML = photos.map((p, i) => `
       <button class="gallery__item reveal" type="button" data-index="${i}" aria-label="Visa bild${p.caption ? `: ${esc(p.caption)}` : ''}">
         <figure class="polaroid">
-          <img src="${esc(img(p.image, 800))}" alt="${esc(p.caption || '')}" loading="lazy">
+          <img src="${esc(img(p.image, 800))}" alt="${esc(p.caption || '')}" loading="lazy"${p.color ? ' class="is-color"' : ''}>
           <figcaption>${esc(p.caption || '')}</figcaption>
         </figure>
       </button>`).join('');
