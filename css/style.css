@@ -193,6 +193,7 @@ a { color: inherit; }
   transform: rotate(-1deg);
 }
 .hero__tagline:empty { display: none; }
+.stamp:empty { display: none; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 16px; }
 
 @media (prefers-reduced-motion: no-preference) {

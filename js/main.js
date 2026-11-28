@@ -61,7 +61,7 @@
     const name = b.bandName || 'Yttra Music';
     $$('[data-bind="bandName"]').forEach((el) => { el.textContent = name; });
     document.title = `${name} – officiell hemsida`;
-    if (b.kicker) $('[data-bind="kicker"]').textContent = b.kicker;
+    $('[data-bind="kicker"]').textContent = b.kicker || '';
     $('[data-bind="tagline"]').textContent = b.tagline || '';
     if (b.heroImage) {
       const h = $('#heroImage');
