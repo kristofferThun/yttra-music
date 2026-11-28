@@ -105,7 +105,7 @@ collections:
               - { name: youtube, label: YouTube, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
               - { name: spotify, label: Spotify, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
               - { name: bandcamp, label: Bandcamp, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'] }
-          - { name: heroImage, label: Stora bilden på startsidan, widget: image, hint: 'En liggande bild blir bäst. Den visas i svartvitt.' }
+          - { name: heroImage, label: Stora bilden på startsidan, widget: image, hint: 'Valfritt – utan eget foto visas en mörk bakgrund. En liggande bild blir bäst. Den visas i svartvitt.' }
           - { name: heroAlt, label: Vad syns på startbilden?, widget: string, required: false, hint: 'Några ord, t.ex. "Bandet på scen". Läses upp för personer som inte ser.' }
           - { name: tagline, label: Slogan på startsidan, widget: string, required: false }
           - { name: kicker, label: Liten stämpel ovanför bandnamnet, widget: string, required: false, hint: 'T.ex. "Officiell hemsida". Får vara tomt.' }
