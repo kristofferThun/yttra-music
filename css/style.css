@@ -365,7 +365,13 @@ a { color: inherit; }
 /* ---------- Logga ---------- */
 .nav__logo img { display: block; height: 44px; width: auto; }
 .nav.is-scrolled .nav__logo img { height: 36px; }
-.hero__title { line-height: 0; }
-.hero__logo { display: block; width: clamp(200px, 38vw, 440px); height: auto; filter: drop-shadow(0 4px 18px rgba(0,0,0,.6)); }
+/* Loggan som stor, svag vattenstämpel bakom texten på startsidan */
+.hero__mark {
+  position: absolute; z-index: 0; pointer-events: none;
+  right: clamp(-120px, -4vw, -20px); top: 50%; transform: translateY(-50%) rotate(-6deg);
+  width: clamp(320px, 52vw, 720px); height: auto; opacity: .14;
+}
+.hero__content { position: relative; z-index: 1; }
+@media (max-width: 700px) { .hero__mark { top: 34%; right: -25%; width: 110vw; opacity: .1; } }
 .footer__logo { -webkit-text-stroke: 0; }
 .footer__logo img { display: block; width: clamp(140px, 22vw, 220px); height: auto; margin: 0 auto; opacity: .85; }
