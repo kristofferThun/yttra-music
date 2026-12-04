@@ -21,8 +21,8 @@ local_backend: true
 locale: sv
 logo_url: /images/favicon.svg
 # Ändra till den riktiga adressen när sidan är publicerad. Ger länken "Visa sidan" i panelen.
-site_url: https://yttra-music.netlify.app
-display_url: https://yttra-music.netlify.app
+site_url: https://yttramusic.se
+display_url: https://yttramusic.se
 media_folder: images/uploads
 public_folder: /images/uploads
 
