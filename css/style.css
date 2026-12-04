@@ -406,3 +406,6 @@ a { color: inherit; }
 /* Bilder som bandet valt "Visa i färg" för i admin */
 .polaroid img.is-color { filter: none; }
 .hero__img img.is-color { filter: contrast(1.1) brightness(.62); }
+
+/* Döljer Netlifys "Powered by Netlify"-märke (gratisplanen) */
+#nl-badge-frame { display: none !important; }
