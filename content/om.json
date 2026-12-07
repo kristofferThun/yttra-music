@@ -9,7 +9,8 @@
     {
       "name": "Allfred",
       "role": "Saxofon",
-      "image": "/images/uploads/dsc05162.jpg"
+      "image": "/images/uploads/dsc05162.jpg",
+      "color": true
     }
   ]
 }
