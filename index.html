@@ -27,9 +27,10 @@
     </button>
     <nav id="meny" class="nav__links" aria-label="Huvudmeny">
       <a href="#om">Om oss</a>
+      <a href="#bilder" data-nav="bilder">Bilder</a>
+      <a href="#video" data-nav="video">Video</a>
       <a href="#spelningar">Spelningar</a>
       <a href="#musik" data-nav="musik">Musik</a>
-      <a href="#bilder">Bilder</a>
       <a href="#boka" class="nav__cta">Boka oss</a>
     </nav>
   </header>
@@ -39,7 +40,7 @@
     <section class="hero" id="top">
       <div class="hero__stage">
         <div class="hero__duo">
-          <img class="hero__mark" src="/images/logo.png" alt="" aria-hidden="true" width="1000" height="1039">
+          <span class="hero__mark" aria-hidden="true"></span>
           <img class="hero__band" src="/images/bandet-1400.webp" srcset="/images/bandet-800.webp 609w, /images/bandet-1400.webp 1066w" sizes="(max-width: 700px) 80vw, 640px" alt="Yttra Music – bandets två medlemmar med barytonsax och gitarr" width="1066" height="1400" fetchpriority="high">
         </div>
       </div>
@@ -69,10 +70,29 @@
       </div>
     </section>
 
+    <!-- BILDER -->
+    <section id="bilder" class="section">
+      <div class="wrap">
+        <p class="label reveal">02 / Galleri</p>
+        <h2 class="h2 reveal">Bilder</h2>
+        <div id="gallery" class="gallery"></div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section id="video" class="section paper">
+      <div class="wrap">
+        <p class="label reveal">03 / Video</p>
+        <h2 class="h2 reveal">Video</h2>
+        <div id="videoGrid" class="videos"></div>
+        <p id="videoChannel" class="videos__channel" hidden></p>
+      </div>
+    </section>
+
     <!-- SPELNINGAR -->
     <section id="spelningar" class="section">
       <div class="wrap">
-        <p class="label reveal">02 / Live</p>
+        <p class="label reveal">04 / Live</p>
         <h2 class="h2 reveal">Kommande<br>spelningar</h2>
         <ol id="gigList" class="gigs"></ol>
         <div id="noGigs" class="nogigs" hidden>
@@ -89,19 +109,10 @@
     <!-- MUSIK -->
     <section id="musik" class="section paper">
       <div class="wrap">
-        <p class="label reveal">03 / Lyssna</p>
+        <p class="label reveal">05 / Lyssna</p>
         <h2 class="h2 reveal">Musik</h2>
         <div id="musicEmbeds" class="music"></div>
         <ul id="musicLinks" class="music__links"></ul>
-      </div>
-    </section>
-
-    <!-- BILDER -->
-    <section id="bilder" class="section">
-      <div class="wrap">
-        <p class="label reveal">04 / Galleri</p>
-        <h2 class="h2 reveal">Bilder</h2>
-        <div id="gallery" class="gallery"></div>
       </div>
     </section>
 
@@ -109,7 +120,7 @@
     <section id="boka" class="section paper">
       <div class="wrap booking">
         <div class="booking__text reveal">
-          <p class="label">05 / Bokning</p>
+          <p class="label">06 / Bokning</p>
           <h2 class="h2">Boka oss</h2>
           <div id="bookingText" class="prose"></div>
           <p class="booking__mail">Eller mejla direkt:<br><a id="bookingEmail" href="#"></a></p>

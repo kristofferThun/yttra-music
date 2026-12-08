@@ -71,6 +71,25 @@ collections:
               - { name: caption, label: Bildtext, widget: string, required: false, hint: 'Visas under bilden. Får vara tomt.' }
               - { name: color, label: Visa i färg, widget: boolean, default: false, required: false, hint: 'Av = svartvit (som resten av sidan). Slå på för bilder som är snygga i färg.' }
 
+      # ---------- VIDEO ----------
+      - name: video
+        label: 🎬 Video
+        file: content/video.json
+        fields:
+          - name: videos
+            label: Videor
+            label_singular: video
+            widget: list
+            required: false
+            max: 6
+            add_to_top: true
+            summary: "{{fields.title}}"
+            hint: 'Upp till 6 videor från YouTube. Gå till videon på YouTube → Dela → Kopiera. Tryck sedan "Lägg till video" här och klistra in. Dra för att byta ordning. Utan videor syns inte delen på sidan.'
+            fields:
+              - { name: url, label: Länk till videon, widget: string, pattern: ['^https?://(www.|m.)?(youtube.com|youtu.be)/', 'Klistra in en länk från YouTube, t.ex. https://youtu.be/...'] }
+              - { name: title, label: Titel, widget: string, required: false, hint: 'Visas under videon. Får vara tomt.' }
+          - { name: channelUrl, label: Länk till er YouTube-kanal, widget: string, required: false, pattern: ['^https?://', 'Länken ska börja med https://'], hint: 'Ger en knapp "Fler videor på YouTube" under videorna.' }
+
       # ---------- OM OSS ----------
       - name: om
         label: ✍️ Om oss

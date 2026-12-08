@@ -105,6 +105,17 @@
       return `https://open.spotify.com/embed${path}?theme=0`;
     } catch { return ''; }
   }
+  function youtubeId(u) {
+    try {
+      const url = new URL(String(u).trim());
+      if (!/(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be)$/.test(url.hostname)) return "";
+      let id = "";
+      if (url.hostname.includes("youtu.be")) id = url.pathname.slice(1);
+      else if (url.searchParams.get("v")) id = url.searchParams.get("v");
+      else { const m = url.pathname.match(/\/(?:embed|shorts|live)\/([\w-]+)/); if (m) id = m[1]; }
+      return /^[\w-]{6,20}$/.test(id) ? id : "";
+    } catch { return ""; }
+  }
   function youtubeEmbed(u) {
     try {
       const url = new URL(u);
@@ -134,6 +145,45 @@
     $('#musicEmbeds').innerHTML = html;
     $('#musicLinks').innerHTML = linkItems
       .map((l) => `<li><a class="btn btn--small" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('');
+  }
+
+  /* ---------- Video (YouTube) ----------
+     Visar en bild per film. Själva YouTube-spelaren laddas först när man klickar,
+     så att sidan går snabbt och YouTube inte sätter kakor innan dess. */
+  function renderVideos(v) {
+    const list = (v?.videos || [])
+      .map((x) => ({ ...x, id: youtubeId(x.url) }))
+      .filter((x) => x.id)
+      .slice(0, 6);
+    const channel = safeUrl(v?.channelUrl);
+    if (!list.length) {
+      $("#video").remove();
+      $("[data-nav=\"video\"]")?.remove();
+      return;
+    }
+    $("#videoGrid").innerHTML = list.map((x) => `
+      <figure class="video reveal">
+        <button class="video__play" type="button" data-id="${esc(x.id)}" data-title="${esc(x.title || "YouTube-video")}" aria-label="Spela ${esc(x.title || "videon")}">
+          <img src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" alt="" loading="lazy">
+          <span class="video__icon" aria-hidden="true"></span>
+        </button>
+        ${x.title ? `<figcaption>${esc(x.title)}</figcaption>` : ""}
+      </figure>`).join("");
+    $("#videoGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".video__play");
+      if (!btn) return;
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.id)}?autoplay=1`;
+      f.title = btn.dataset.title;
+      f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+    });
+    if (channel) {
+      const p = $("#videoChannel");
+      p.innerHTML = `<a class="btn" href="${esc(channel)}" target="_blank" rel="noopener">Fler videor på YouTube</a>`;
+      p.hidden = false;
+    }
   }
 
   /* ---------- Spelningar ---------- */
@@ -198,7 +248,7 @@
 
   function renderGallery(data) {
     photos = (data?.images || []).filter((p) => p.image);
-    if (!photos.length) { $('#bilder').remove(); return; }
+    if (!photos.length) { $('#bilder').remove(); $('[data-nav="bilder"]')?.remove(); return; }
     $('#gallery').innerHTML = photos.map((p, i) => `
       <button class="gallery__item reveal" type="button" data-index="${i}" aria-label="Visa bild${p.caption ? `: ${esc(p.caption)}` : ''}">
         <figure class="polaroid">
@@ -273,13 +323,14 @@
   }
 
   /* ---------- Kör ---------- */
-  Promise.all(['band', 'om', 'musik', 'spelningar', 'bilder'].map(load))
-    .then(([band, om, musik, spelningar, bilder]) => {
+  Promise.all(['band', 'om', 'musik', 'spelningar', 'bilder', 'video'].map(load))
+    .then(([band, om, musik, spelningar, bilder, video]) => {
       renderBand(band);
       renderAbout(om);
       renderMusic(musik);
       const upcoming = renderGigs(spelningar, band?.bandName);
       renderGallery(bilder);
+      renderVideos(video);
       addStructuredData(band, upcoming);
     })
     .finally(observeReveals);

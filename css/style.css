@@ -276,6 +276,27 @@ a { color: inherit; }
 .music__links { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 14px; }
 .music__links:empty { display: none; }
 
+/* ---------- Video ---------- */
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 32px; }
+.video { margin: 0; }
+.video__play, .video iframe {
+  display: block; width: 100%; aspect-ratio: 16 / 9; border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink); background: var(--ink);
+}
+.video__play { position: relative; padding: 0; cursor: pointer; overflow: hidden; }
+.video__play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease, opacity .3s ease; opacity: .85; }
+.video__play:hover img, .video__play:focus-visible img { transform: scale(1.04); opacity: 1; }
+.video__icon {
+  position: absolute; top: 50%; left: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px;
+  border-radius: 50%; background: rgba(18,17,16,.82); border: 3px solid var(--paper);
+}
+.video__icon::after {
+  content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+  border-style: solid; border-width: 13px 0 13px 22px; border-color: transparent transparent transparent var(--paper);
+}
+.video figcaption { margin-top: 14px; font-family: var(--f-marker); font-size: 1.1rem; }
+.videos__channel { margin: 40px 0 0; }
+
 /* ---------- Galleri ---------- */
 .gallery { columns: 3 260px; column-gap: 28px; }
 .gallery__item {
@@ -377,12 +398,15 @@ a { color: inherit; }
 /* Ruta som följer bandbildens form, så att loggan alltid hamnar bakom dem */
 .hero__duo { position: relative; aspect-ratio: 1066 / 1400; height: min(100%, calc(var(--stage-w) * 1.313)); }
 .hero__mark {
-  position: absolute; top: -2%; left: 50%; width: 118%; height: auto;
-  transform: translateX(-50%) rotate(-6deg); opacity: .2;
+  position: absolute; top: -2%; left: 50%; width: 100%; aspect-ratio: 1000 / 1039;
+  transform: translateX(-50%) rotate(-6deg); opacity: .55;
+  /* Loggan används som mask och fylls med guld */
+  background: linear-gradient(160deg, #f3d67a 0%, #c99a2e 38%, #8a6418 62%, #e2b64f 100%);
+  -webkit-mask: url("/images/logo.png") center / contain no-repeat;
+          mask: url("/images/logo.png") center / contain no-repeat;
 }
 .hero__band {
   position: relative; display: block; width: 100%; height: 100%;
-  filter: grayscale(1) contrast(1.12);
   -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 97%);
           mask-image: linear-gradient(to bottom, #000 68%, transparent 97%);
 }
@@ -398,7 +422,7 @@ a { color: inherit; }
 @media (max-width: 700px) {
   .hero { min-height: 100vh; min-height: 100svh; }
   .hero__stage { --stage-w: 100vw; top: 62px; bottom: auto; left: 0; right: 0; height: 64svh; }
-  .hero__mark { opacity: .16; }
+  .hero__mark { opacity: .45; }
 }
 .footer__logo { -webkit-text-stroke: 0; }
 .footer__logo img { display: block; width: clamp(140px, 22vw, 220px); height: auto; margin: 0 auto; opacity: .85; }
