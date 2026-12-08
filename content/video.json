@@ -1,4 +1,29 @@
 {
   "channelUrl": "https://www.youtube.com/@Yttra-u9e",
-  "videos": []
+  "videos": [
+    {
+      "url": "https://youtu.be/iOOwq0XPaZ4",
+      "title": "Sax solo – I Wish"
+    },
+    {
+      "url": "https://youtu.be/ALgjdroY5zw",
+      "title": "Song 2"
+    },
+    {
+      "url": "https://youtu.be/fkMQ7TrEQEA",
+      "title": "I Shot the Sheriff"
+    },
+    {
+      "url": "https://youtu.be/3lH7oMWgohc",
+      "title": "Medley: This Love – I Wish"
+    },
+    {
+      "url": "https://youtu.be/46IMF6dUf9I",
+      "title": "I Wish"
+    },
+    {
+      "url": "https://youtu.be/kE-5qO9ubos",
+      "title": "Otherside"
+    }
+  ]
 }
