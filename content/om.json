@@ -2,9 +2,10 @@
   "about": "Yttra Music är två personer, ett gäng slitna förstärkare och ett garage som luktar kaffe och kablar.\n\nHär skriver ni er historia: hur ni träffades, vad ni låter som och varför man ska komma och se er live. Byt ut den här texten i adminpanelen.",
   "members": [
     {
-      "name": "Niklas Linnér",
+      "name": "Niklas",
       "role": "Sång & gitarr",
-      "image": "/images/uploads/skärmavbild-2026-12-07-kl.-21.13.53.png"
+      "image": "/images/uploads/profilbild.jpg",
+      "color": true
     },
     {
       "name": "Allfred",
