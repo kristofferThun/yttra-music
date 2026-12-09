@@ -8,7 +8,7 @@
 # - Alla fält finns kvar så att ingen data försvinner när de sparar.
 backend:
   name: github
-  repo: wispen1/yttra-music
+  repo: kristofferThun/yttra-music
   branch: main
   commit_messages:
     update: 'Uppdatera {{slug}} via admin'
