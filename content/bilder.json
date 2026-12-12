@@ -17,11 +17,13 @@
     },
     {
       "image": "/images/uploads/yttra-bra-bild.jpg",
-      "caption": "Soundcheck"
+      "caption": "Soundcheck",
+      "color": true
     },
     {
-      "image": "/images/uploads/bild-5.svg",
-      "caption": ""
+      "image": "/images/uploads/bild-1.jpg",
+      "caption": "",
+      "color": true
     },
     {
       "image": "/images/uploads/bild-6.svg",
