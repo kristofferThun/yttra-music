@@ -27,7 +27,8 @@
     },
     {
       "image": "/images/uploads/20260227_a7s3_1543t01.jpg",
-      "caption": ""
+      "caption": "",
+      "color": true
     }
   ]
 }
