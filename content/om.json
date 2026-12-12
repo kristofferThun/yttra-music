@@ -1,15 +1,15 @@
 {
-  "about": "Yttra Music är två personer, ett gäng slitna förstärkare och ett garage som luktar kaffe och kablar.\n\nHär skriver ni er historia: hur ni träffades, vad ni låter som och varför man ska komma och se er live. Byt ut den här texten i adminpanelen.",
+  "about": "Niklas Linnér, Sång & Gitarr, och Allfred Broström Wärmlund, Barytonsaxofon.\n\nNi har aldrig hört en saxofon som låter som en skrikande elgitarr. Eller gitarr som låter som ett trumset 😮 \nNär vi i \"YTTRA\" står på scen så finns det inga gränser för hur vi kan låta! Oavsett om vi spelar smäktande ballader eller AC/DC låtar så eftersträvar vi alltid efter att det ska låta autentiskt. Lyssna nedan så förstår du vad vi menar!",
   "members": [
     {
-      "name": "Niklas",
+      "name": "Niklas Linnér",
       "role": "Sång & gitarr",
       "image": "/images/uploads/profilbild.jpg",
       "color": true
     },
     {
-      "name": "Allfred",
-      "role": "Saxofon",
+      "name": "Allfred Broström Wärmlund",
+      "role": "Barytonsaxofon",
       "image": "/images/uploads/profilbild-hemsidan.jpg",
       "color": true
     }
